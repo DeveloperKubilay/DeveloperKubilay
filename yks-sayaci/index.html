@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>2027 YKS’ye Kaç Gün Kaldı? TYT, AYT ve YDT Sayacı</title>
+    <meta name="description" content="2027 YKS’ye kaç gün kaldı? TYT, AYT ve YDT’ye kalan günleri, ÖSYM başvuru tarihlerini ve sınav takvimini gör.">
+    <link rel="canonical" href="https://kubidev.com/yks-sayaci/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:title" content="2027 YKS’ye Kaç Gün Kaldı?">
+    <meta property="og:description" content="TYT, AYT ve YDT’ye kalan günler ve ÖSYM sınav takvimi.">
+    <meta property="og:url" content="https://kubidev.com/yks-sayaci/">
+    <meta name="theme-color" content="#f4f4f4">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="wrap header-row" aria-label="Üst menü">
+        <a class="brand" href="/" aria-label="DeveloperKubilay ana sayfa">
+          <span class="brand-mark" aria-hidden="true">DK</span> kubidev.com
+        </a>
+        <a class="jump-link" href="#takvim">Sınav takvimi <span aria-hidden="true">↓</span></a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <div class="intro">
+        <h1>2027 YKS’ye<br>kaç gün kaldı?</h1>
+        <p>TYT, AYT ve YDT’ye kalan günleri takip et.</p>
+      </div>
+
+      <div class="dashboard">
+        <section class="countdown" aria-labelledby="active-session">
+          <h2 id="active-session">TYT</h2>
+          <output class="readout" id="readout">
+            <span class="remaining" id="remaining">—</span>
+            <span class="unit" id="unit">gün kaldı</span>
+          </output>
+          <p class="date-note">Türkiye saatine göre takvim günü</p>
+          <noscript><p>Sayacı görmek için JavaScript’i açabilirsin. Sınav tarihleri aşağıdaki oturum listesinde yer alıyor.</p></noscript>
+          <button class="calendar-button" id="calendar-button" type="button" disabled>
+            <span aria-hidden="true">+</span> Takvime ekle
+          </button>
+        </section>
+
+        <fieldset class="sessions" id="sessions" disabled>
+          <legend>Oturum seç</legend>
+          <label class="session">
+            <input type="radio" name="session" value="TYT" checked>
+            <span class="session-copy">
+              <strong>TYT</strong>
+              <span>Temel Yeterlilik Testi</span>
+              <time datetime="2027-06-19">19 Haziran 2027 Cumartesi</time>
+            </span>
+          </label>
+          <label class="session">
+            <input type="radio" name="session" value="AYT">
+            <span class="session-copy">
+              <strong>AYT</strong>
+              <span>Alan Yeterlilik Testleri</span>
+              <time datetime="2027-06-20">20 Haziran 2027 Pazar</time>
+            </span>
+          </label>
+          <label class="session">
+            <input type="radio" name="session" value="YDT">
+            <span class="session-copy">
+              <strong>YDT</strong>
+              <span>Yabancı Dil Testi</span>
+              <time datetime="2027-06-20">20 Haziran 2027 Pazar</time>
+            </span>
+          </label>
+        </fieldset>
+      </div>
+
+      <section class="schedule" id="takvim" aria-labelledby="schedule-title">
+        <div class="schedule-heading">
+          <h2 id="schedule-title">2027 YKS takvimi</h2>
+          <a href="https://www.osym.gov.tr/Sayfa/SinavTakvimi/tr-TR">ÖSYM sınav takvimi <span aria-hidden="true">↗</span></a>
+        </div>
+        <dl>
+          <div>
+            <dt>Başvuru</dt>
+            <dd><time datetime="2027-02-04">4 Şubat</time> – <time datetime="2027-03-02">2 Mart 2027</time></dd>
+          </div>
+          <div>
+            <dt>Geç başvuru</dt>
+            <dd><time datetime="2027-03-16">16</time>–<time datetime="2027-03-18">18 Mart 2027</time></dd>
+          </div>
+          <div>
+            <dt>Sonuç açıklama</dt>
+            <dd><time datetime="2027-07-21">21 Temmuz 2027</time></dd>
+          </div>
+        </dl>
+        <p>Takvime eklenen oturumlar tam gün etkinliği olarak kaydedilir. Oturum saatleri için ÖSYM kılavuzunu takip et.</p>
+      </section>
+    </main>
+
+    <script type="module" src="./countdown.js"></script>
+  </body>
+</html>
