@@ -187,23 +187,14 @@ function Header() {
             <option value="ja">JA</option><option value="ko">KO</option><option value="hi">HI</option>
           </select>
         </div>
-        <div className="flex items-center gap-3">
-          <a
-            href="/yks-sayaci/"
-            lang="tr"
-            className="rounded-[6px] border-2 border-ink bg-acid px-3 py-2 text-[11px] font-black uppercase shadow-hardSm transition-transform hover:-translate-y-0.5"
-          >
-            YKS Sayacı
-          </a>
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-[6px] border-2 border-ink bg-ink px-4 py-2 text-[11px] font-black uppercase text-paper shadow-hardSm transition-transform hover:-translate-y-0.5"
-          >
-            GitHub
-          </a>
-        </div>
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noreferrer"
+          className="rounded-[6px] border-2 border-ink bg-ink px-4 py-2 text-[11px] font-black uppercase text-paper shadow-hardSm transition-transform hover:-translate-y-0.5"
+        >
+          GitHub
+        </a>
       </nav>
     </header>
   )
