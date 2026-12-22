@@ -1,57 +1,65 @@
-const millisecondsPerDay = 86_400_000
-const turkeyDate = new Intl.DateTimeFormat('en', {
-  timeZone: 'Europe/Istanbul',
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-})
-
+const secondsPerDay = 86_400
+const millisecondsPerDay = secondsPerDay * 1000
 const sessionPicker = document.querySelector('#sessions')
-const activeSession = document.querySelector('#active-session')
-const readout = document.querySelector('#readout')
-const remaining = document.querySelector('#remaining')
-const unit = document.querySelector('#unit')
+const activeDate = document.querySelector('#active-date')
+const timer = document.querySelector('#timer')
+const timerStatus = document.querySelector('#timer-status')
 const calendarButton = document.querySelector('#calendar-button')
+const digits = ['days', 'hours', 'minutes', 'seconds'].map((id) => document.getElementById(id))
+
 const sessions = Array.from(sessionPicker.querySelectorAll('input'), (input) => {
-  const date = input.closest('label').querySelector('time').dateTime
-  return { input, date, name: input.value, day: Date.parse(date) }
+  const date = document.querySelector(`[data-session="${input.value}"]`)
+  // The ÖSYM calendar confirms the date. Count down to midnight in Türkiye.
+  const countdownEnd = Date.parse(`${date.dateTime}T00:00:00+03:00`)
+  return { input, date, name: input.value, countdownEnd }
 })
 
-function todayInTurkey() {
-  const { year, month, day } = Object.fromEntries(
-    turkeyDate.formatToParts(new Date()).map(({ type, value }) => [type, value]),
-  )
-
-  return Date.UTC(Number(year), Number(month) - 1, Number(day))
-}
-
-const today = todayInTurkey()
-let selectedSession = sessions.find((session) => session.day >= today) ?? sessions[0]
+const now = Date.now()
+let selectedSession = sessions.find((session) => now < session.countdownEnd + millisecondsPerDay) ?? sessions[0]
+let lastSecond
 
 function updateCountdown() {
-  const days = (selectedSession.day - todayInTurkey()) / millisecondsPerDay
-  const value = days > 0 ? String(days) : days === 0 ? 'Bugün' : 'Geçti'
+  const seconds = Math.ceil((selectedSession.countdownEnd - Date.now()) / 1000)
+  if (seconds === lastSecond) return
+  lastSecond = seconds
 
-  if (remaining.textContent !== value) {
-    readout.dataset.hasDays = String(days > 0)
-    remaining.textContent = value
-    unit.textContent = days > 0 ? 'gün kaldı' : ''
+  const hasTimeLeft = seconds > 0
+  timer.hidden = !hasTimeLeft
+  timerStatus.hidden = hasTimeLeft
+
+  if (!hasTimeLeft) {
+    const message = seconds > -secondsPerDay ? 'Oturum bugün' : 'Oturum tarihi geçti'
+    if (timerStatus.textContent !== message) timerStatus.textContent = message
+    return
   }
+
+  const values = [
+    Math.floor(seconds / secondsPerDay),
+    Math.floor(seconds / 3600) % 24,
+    Math.floor(seconds / 60) % 60,
+    seconds % 60,
+  ]
+  values.forEach((value, index) => {
+    const text = String(value).padStart(2, '0')
+    if (digits[index].textContent !== text) digits[index].textContent = text
+  })
 }
 
 function useSelectedSession() {
-  activeSession.textContent = selectedSession.name
+  activeDate.dateTime = selectedSession.date.dateTime
+  activeDate.textContent = selectedSession.date.textContent
   calendarButton.setAttribute('aria-label', selectedSession.name + ' oturumunu takvime ekle')
+  lastSecond = undefined
   updateCountdown()
 }
 
 function downloadCalendarEvent() {
-  const nextDay = new Date(selectedSession.day + millisecondsPerDay).toISOString().slice(0, 10)
-  const formatDate = (date) => date.replaceAll('-', '')
+  const date = selectedSession.date.dateTime
+  const nextDay = new Date(Date.parse(date) + millisecondsPerDay).toISOString().slice(0, 10)
+  const formatDate = (value) => value.replaceAll('-', '')
   const timestamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z')
-  const year = selectedSession.date.slice(0, 4)
+  const year = date.slice(0, 4)
   const eventId = `yks-${year}-${selectedSession.name.toLowerCase()}`
-  const eventName = `YKS ${year} - ${selectedSession.name}`
   const calendar = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -59,9 +67,9 @@ function downloadCalendarEvent() {
     'BEGIN:VEVENT',
     `UID:${eventId}@kubidev.com`,
     `DTSTAMP:${timestamp}`,
-    `DTSTART;VALUE=DATE:${formatDate(selectedSession.date)}`,
+    `DTSTART;VALUE=DATE:${formatDate(date)}`,
     `DTEND;VALUE=DATE:${formatDate(nextDay)}`,
-    `SUMMARY:${eventName}`,
+    `SUMMARY:YKS ${year} - ${selectedSession.name}`,
     'URL:https://www.osym.gov.tr/Sayfa/SinavTakvimi/tr-TR',
     'END:VEVENT',
     'END:VCALENDAR',
@@ -89,4 +97,4 @@ sessionPicker.addEventListener('change', (event) => {
 calendarButton.addEventListener('click', downloadCalendarEvent)
 window.addEventListener('pageshow', updateCountdown)
 document.addEventListener('visibilitychange', updateCountdown)
-setInterval(updateCountdown, 15_000)
+setInterval(updateCountdown, 250)
