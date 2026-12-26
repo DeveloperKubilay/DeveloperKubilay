@@ -59,7 +59,9 @@ function downloadCalendarEvent() {
   const formatDate = (value) => value.replaceAll('-', '')
   const timestamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z')
   const year = date.slice(0, 4)
-  const eventId = `yks-${year}-${selectedSession.name.toLowerCase()}`
+  const isMsu = selectedSession.name === 'MSÜ'
+  const eventId = isMsu ? `msu-${year}` : `yks-${year}-${selectedSession.name.toLowerCase()}`
+  const summary = isMsu ? `MSÜ ${year}` : `YKS ${year} - ${selectedSession.name}`
   const calendar = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -69,7 +71,7 @@ function downloadCalendarEvent() {
     `DTSTAMP:${timestamp}`,
     `DTSTART;VALUE=DATE:${formatDate(date)}`,
     `DTEND;VALUE=DATE:${formatDate(nextDay)}`,
-    `SUMMARY:YKS ${year} - ${selectedSession.name}`,
+    `SUMMARY:${summary}`,
     'URL:https://www.osym.gov.tr/Sayfa/SinavTakvimi/tr-TR',
     'END:VEVENT',
     'END:VCALENDAR',

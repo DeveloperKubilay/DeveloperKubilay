@@ -3,20 +3,21 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>2027 YKS Sayacı | YKS’ye Kaç Gün Kaldı?</title>
-    <meta name="description" content="2027 YKS’ye kaç gün kaldı? TYT, AYT ve YDT için canlı gün, saat, dakika ve saniye sayacı. ÖSYM sınav ve başvuru tarihlerini gör.">
+    <title>2027 YKS’ye Kaç Gün Kaldı? | YKS ve MSÜ Sayacı</title>
+    <meta name="description" content="2027 YKS ve MSÜ’ye kaç gün kaldı? TYT, AYT, YDT ve MSÜ için canlı geri sayım. ÖSYM sınav, başvuru ve sonuç tarihlerini gör.">
     <meta name="robots" content="max-image-preview:large">
     <link rel="canonical" href="https://kubidev.com/yks-sayaci/">
+    <link rel="icon" type="image/png" sizes="192x192" href="/imgs/yks-sayaci-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="KubiDev">
     <meta property="og:locale" content="tr_TR">
-    <meta property="og:title" content="2027 YKS Sayacı | YKS’ye Kaç Gün Kaldı?">
-    <meta property="og:description" content="TYT, AYT ve YDT’ye kalan süreyi canlı takip et.">
+    <meta property="og:title" content="2027 YKS’ye Kaç Gün Kaldı? | YKS ve MSÜ Sayacı">
+    <meta property="og:description" content="TYT, AYT, YDT ve MSÜ’ye kalan süreyi ve ÖSYM sınav takvimini gör.">
     <meta property="og:url" content="https://kubidev.com/yks-sayaci/">
     <meta property="og:image" content="https://kubidev.com/imgs/yks-sayaci.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="KubiDev YKS Sayacı. TYT, AYT ve YDT canlı geri sayımı.">
+    <meta property="og:image:alt" content="KubiDev YKS ve MSÜ Sayacı. TYT, AYT, YDT ve MSÜ canlı geri sayımı.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#f4f4fa" media="(prefers-color-scheme: light)">
@@ -26,8 +27,8 @@
         "@context": "https://schema.org",
         "@type": "WebPage",
         "url": "https://kubidev.com/yks-sayaci/",
-        "name": "2027 YKS Sayacı",
-        "description": "TYT, AYT ve YDT için canlı geri sayım ve ÖSYM sınav takvimi.",
+        "name": "2027 YKS ve MSÜ Sayacı",
+        "description": "TYT, AYT, YDT ve MSÜ için canlı geri sayım ve ÖSYM sınav takvimi.",
         "inLanguage": "tr",
         "primaryImageOfPage": {
           "@type": "ImageObject",
@@ -52,13 +53,13 @@
     <main class="wrap">
       <div class="intro">
         <h1>2027 YKS’ye kaç gün kaldı?</h1>
-        <p>TYT, AYT ve YDT için canlı geri sayım.</p>
+        <p>TYT, AYT, YDT ve MSÜ için canlı geri sayım.</p>
       </div>
 
-      <section class="countdown" aria-label="YKS geri sayımı">
+      <section class="countdown" aria-label="YKS ve MSÜ geri sayımı">
         <div class="countdown-header">
           <fieldset class="sessions" id="sessions" disabled>
-            <legend class="visually-hidden">Sınav oturumu</legend>
+            <legend class="visually-hidden">Sınav seç</legend>
             <label class="session">
               <input type="radio" name="session" value="TYT" checked>
               <span>TYT</span>
@@ -71,11 +72,15 @@
               <input type="radio" name="session" value="YDT">
               <span>YDT</span>
             </label>
+            <label class="session">
+              <input type="radio" name="session" value="MSÜ">
+              <span>MSÜ</span>
+            </label>
           </fieldset>
           <time class="active-date" id="active-date" datetime="2027-06-19">19 Haziran 2027 Cumartesi</time>
         </div>
 
-        <div class="timer-grid" id="timer" role="timer" aria-label="Kalan süre" aria-atomic="true">
+        <div class="timer-grid" id="timer" role="timer" aria-label="Sınav gününe kalan süre" aria-atomic="true">
           <div class="timer-cell"><span id="days">—</span><span>Gün</span></div>
           <div class="timer-cell"><span id="hours">—</span><span>Saat</span></div>
           <div class="timer-cell"><span id="minutes">—</span><span>Dakika</span></div>
@@ -85,7 +90,6 @@
         <noscript><p>Canlı sayacı görmek için JavaScript’i açabilirsin. Sınav tarihleri aşağıdaki takvimde yer alıyor.</p></noscript>
 
         <div class="countdown-footer">
-          <p>Geri sayım, sınav günü Türkiye saatiyle 00.00’da biter.</p>
           <button class="calendar-button" id="calendar-button" type="button" disabled>
             <span aria-hidden="true">+</span> Takvime ekle
           </button>
@@ -94,13 +98,13 @@
 
       <section class="schedule" id="takvim" aria-labelledby="schedule-title">
         <div class="schedule-heading">
-          <h2 id="schedule-title">2027 YKS takvimi</h2>
+          <h2 id="schedule-title">2027 YKS ve MSÜ takvimi</h2>
           <a href="https://www.osym.gov.tr/Sayfa/SinavTakvimi/tr-TR">ÖSYM sınav takvimi <span aria-hidden="true">↗</span></a>
         </div>
 
         <div class="schedule-grid">
           <div class="schedule-panel">
-            <h3>Sınav tarihleri</h3>
+            <h3>2027 YKS tarihleri</h3>
             <dl>
               <div>
                 <dt>TYT</dt>
@@ -114,11 +118,6 @@
                 <dt>YDT</dt>
                 <dd><time data-session="YDT" datetime="2027-06-20">20 Haziran 2027 Pazar</time></dd>
               </div>
-            </dl>
-          </div>
-          <div class="schedule-panel">
-            <h3>Başvuru ve sonuç</h3>
-            <dl>
               <div>
                 <dt>Başvuru</dt>
                 <dd><time datetime="2027-02-04">4 Şubat</time> – <time datetime="2027-03-02">2 Mart 2027</time></dd>
@@ -130,6 +129,27 @@
               <div>
                 <dt>Sonuç</dt>
                 <dd><time datetime="2027-07-21">21 Temmuz 2027</time></dd>
+              </div>
+            </dl>
+          </div>
+          <div class="schedule-panel">
+            <h3>2027 MSÜ ne zaman?</h3>
+            <dl>
+              <div>
+                <dt>MSÜ sınavı</dt>
+                <dd><time data-session="MSÜ" datetime="2027-03-20">20 Mart 2027 Cumartesi</time></dd>
+              </div>
+              <div>
+                <dt>Başvuru</dt>
+                <dd><time datetime="2027-01-13">13 Ocak</time> – <time datetime="2027-02-10">10 Şubat 2027</time></dd>
+              </div>
+              <div>
+                <dt>Geç başvuru</dt>
+                <dd><time datetime="2027-02-16">16 Şubat 2027</time></dd>
+              </div>
+              <div>
+                <dt>Sonuç</dt>
+                <dd><time datetime="2027-04-15">15 Nisan 2027</time></dd>
               </div>
             </dl>
           </div>

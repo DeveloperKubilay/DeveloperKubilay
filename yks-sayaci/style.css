@@ -127,8 +127,7 @@ main {
   box-shadow: 0 14px 40px rgb(37 27 85 / 15%);
 }
 
-.countdown-header,
-.countdown-footer {
+.countdown-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -136,11 +135,16 @@ main {
   flex-wrap: wrap;
 }
 
+.countdown-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .sessions {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   min-width: 0;
-  width: min(100%, 258px);
+  width: min(100%, 312px);
   gap: 4px;
   margin: 0;
   padding: 4px;
@@ -247,7 +251,6 @@ main {
   text-align: center;
 }
 
-.countdown-footer p,
 .countdown noscript p {
   max-width: 62ch;
   margin: 0;
@@ -387,8 +390,7 @@ main {
   }
 
   .countdown-footer {
-    align-items: flex-start;
-    flex-direction: column;
+    justify-content: flex-start;
   }
 
   .schedule-grid {
